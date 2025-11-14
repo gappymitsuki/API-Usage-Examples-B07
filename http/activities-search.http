@@ -1,0 +1,37 @@
+###
+# Gappy API - Search Activities
+# EN: Search for activities near a specific location
+# JP: 指定された場所付近のアクティビティを検索する
+###
+
+# Variables - Update these with your actual values
+# Replace YOUR_GAPPY_API_KEY with your actual API key
+@baseUrl = https://api.gappy.jp
+@apiKey = YOUR_GAPPY_API_KEY
+
+###
+# Search activities around Shibuya Station, Tokyo
+# EN: This searches for activities within 800 meters of Shibuya
+# JP: 渋谷駅から800メートル以内のアクティビティを検索します
+
+GET {{baseUrl}}/v1/activities/search?lat=35.6591&lng=139.7004&radius_meters=800&language=en&limit=5
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+###
+# Search with tags filter
+# EN: Filter activities by specific tags (e.g., "food,culture")
+# JP: 特定のタグでアクティビティをフィルタリング（例：「food,culture」）
+
+GET {{baseUrl}}/v1/activities/search?lat=35.6591&lng=139.7004&radius_meters=1000&language=en&limit=10&tags=food,culture
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+###
+# Search around Tokyo Station
+# EN: Different location example - Tokyo Station
+# JP: 別の場所の例 - 東京駅
+
+GET {{baseUrl}}/v1/activities/search?lat=35.6812&lng=139.7671&radius_meters=1000&language=ja&limit=5
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json

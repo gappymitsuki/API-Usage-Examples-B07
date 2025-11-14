@@ -1,0 +1,55 @@
+###
+# Gappy API - Create Booking
+# EN: Create a new booking/reservation for an activity
+# JP: アクティビティの新しい予約を作成する
+###
+
+# Variables - Update these with your actual values
+@baseUrl = https://api.gappy.jp
+@apiKey = YOUR_GAPPY_API_KEY
+
+###
+# Create a booking for an activity
+# EN: Replace activity_id with an actual activity ID from the search results
+# JP: activity_id を検索結果から取得した実際のアクティビティIDに置き換えてください
+
+POST {{baseUrl}}/v1/bookings
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "activity_id": "act_123",
+  "start_time": "2025-04-01T10:00:00+09:00",
+  "pax_adults": 2,
+  "pax_children": 0,
+  "customer": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "+1-234-567-890"
+  },
+  "notes": "Please prepare vegetarian-friendly options.",
+  "partner_reference": "HOTEL-ROOM-123"
+}
+
+###
+# Create booking with children
+# EN: Example with child participants and different customer data
+# JP: 子供の参加者を含む予約の例
+
+POST {{baseUrl}}/v1/bookings
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+{
+  "activity_id": "act_456",
+  "start_time": "2025-04-05T14:00:00+09:00",
+  "pax_adults": 2,
+  "pax_children": 2,
+  "customer": {
+    "name": "山田太郎",
+    "email": "yamada@example.jp",
+    "phone": "+81-90-1234-5678"
+  },
+  "notes": "子供は8歳と10歳です。",
+  "partner_reference": "BOOKING-789"
+}

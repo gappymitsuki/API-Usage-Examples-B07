@@ -1,0 +1,27 @@
+###
+# Gappy API - Get Booking Details
+# EN: Retrieve booking information by booking ID
+# JP: 予約IDで予約情報を取得する
+###
+
+# Variables - Update these with your actual values
+@baseUrl = https://api.gappy.jp
+@apiKey = YOUR_GAPPY_API_KEY
+
+###
+# Get booking details
+# EN: Replace book_456 with the actual booking ID from create booking response
+# JP: book_456 を予約作成レスポンスから取得した実際の予約IDに置き換えてください
+
+GET {{baseUrl}}/v1/bookings/book_456
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
+
+###
+# Get another booking
+# EN: Example with a different booking ID
+# JP: 別の予約IDの例
+
+GET {{baseUrl}}/v1/bookings/book_789
+Authorization: Bearer {{apiKey}}
+Content-Type: application/json
